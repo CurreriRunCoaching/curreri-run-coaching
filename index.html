@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curreri Run Coaching</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #171f27;
+    --panel-2: #1f2a35;
+    --text: #e8edf2;
+    --muted: #9aa8b5;
+    --accent: #ff7a3d;
+    --accent-dark: #e05e22;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: 2rem; margin-bottom: 12px; }
+  .eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15, 20, 25, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--panel-2);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    font-weight: 700;
+    padding: 14px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--panel-2);
+  }
+  .btn-ghost:hover { background: var(--panel-2); }
+
+  .hero { padding: 120px 0 100px; background: linear-gradient(180deg, #0f1419 0%, #151d26 100%); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; max-width: 760px; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-2);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
+  .card .meta { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .about { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .about-placeholder {
+    background: var(--panel);
+    border: 1px dashed var(--panel-2);
+    border-radius: var(--radius);
+    height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .about p { color: var(--muted); margin-bottom: 14px; }
+  .stats { display: flex; gap: 32px; margin-top: 24px; }
+  .stat strong { display: block; font-size: 1.8rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: 0.85rem; }
+
+  .offer { background: var(--panel); }
+  .steps { counter-reset: step; }
+  .step {
+    position: relative;
+    padding-left: 56px;
+    margin-bottom: 28px;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { margin-bottom: 6px; }
+  .step p { color: var(--muted); }
+  .pricing { margin-top: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .pricing .price { font-size: 2.4rem; font-weight: 800; margin: 8px 0 4px; }
+  .pricing .price small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+  .pricing ul { list-style: none; color: var(--muted); font-size: 0.97rem; margin: 18px 0 8px; }
+  .pricing li { padding: 6px 0; }
+  .pricing li::before { content: "\2713  "; color: var(--accent); font-weight: 700; }
+  .pricing .btn { margin-top: 18px; width: 100%; text-align: center; }
+  .pricing .note { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .chip {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--panel-2);
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .chip.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  .article-card { cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+  .article-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .read-more { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 14px; display: inline-block; }
+
+  dialog {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--panel-2);
+    border-radius: var(--radius);
+    max-width: 680px;
+    width: calc(100% - 40px);
+    padding: 36px;
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+  dialog h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  dialog .meta { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.06em; }
+  dialog p { color: var(--muted); margin-bottom: 14px; }
+  .close-btn { float: right; background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1; }
+
+  .philosophy blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 8px 0 8px 22px;
+    font-size: 1.2rem;
+    color: var(--text);
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+  .philosophy blockquote small { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+  .contact { background: var(--panel); }
+  .contact-grid { display: grid; gap: 48px; grid-template-columns: 1fr 1.6fr; }
+  .contact-info p { color: var(--muted); margin-bottom: 14px; }
+  .contact-info ul { color: var(--muted); padding-left: 18px; margin-bottom: 14px; }
+  .contact-info li { margin-bottom: 6px; }
+  form { display: grid; gap: 16px; }
+  fieldset { border: 1px solid var(--panel-2); border-radius: var(--radius); padding: 22px; display: grid; gap: 16px; }
+  legend { color: var(--text); font-weight: 700; padding: 0 8px; }
+  label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+  input, select, textarea {
+    background: var(--bg);
+    border: 1px solid var(--panel-2);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font: inherit;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  textarea { min-height: 90px; resize: vertical; }
+  .form-row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--muted); }
+  .check input { width: auto; margin-top: 4px; }
+  .form-note { color: var(--muted); font-size: 0.82rem; }
+  .status { font-weight: 600; display: none; padding: 14px 16px; border-radius: 10px; }
+  .status.ok { display: block; background: #16301f; color: #9be7b4; }
+  .status.err { display: block; background: #3a1c1c; color: #f5a3a3; }
+
+  footer { padding: 36px 0; border-top: 1px solid var(--panel-2); color: var(--muted); font-size: 0.88rem; }
+  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    .about, .contact-grid, .form-row, .form-row.three { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .hero { padding: 80px 0 64px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand">Curreri Run<span>Coaching</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#coaching">Coaching</a></li>
+        <li><a href="#learn">Learn</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#contact">Apply</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="container">
+      <div class="eyebrow">Personal Run Coaching</div>
+      <h1>Training plans built around <span>you</span>, not a template.</h1>
+      <p>Every athlete has different goals, history, and schedule. I write individualized plans grounded in the evidence, adjust them as you progress, and help you build the consistency that gets results.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Apply for Coaching</a>
+        <a href="#learn" class="btn btn-ghost">Read the Training Notes</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container about">
+      <div>
+        <div class="eyebrow">About the Coach</div>
+        <h2>Coaching built on evidence and experience.</h2>
+        <p>I am a former competitive middle and long distance runner. I now work as a run and strength and conditioning coach, working with athletes of all ages and abilities. I am now pursuing a master's in sports science to expand my knowledge base and better serve my athletes.</p>
+        <p>My coaching is inspired by scientific evidence and by the data athletes generate. I use it to shape load management and pacing, and I take a holistic view of training. Recovery, sleep, strength work, and life outside of running are part of every plan I write.</p>
+      </div>
+      <img src="images/coach.png" alt="Pat, running coach" style="width:100%;max-width:360px;border-radius:var(--radius);display:block;margin:0 auto;">
+    </div>
+  </section>
+
+  <section id="coaching" class="offer">
+    <div class="container">
+      <div class="eyebrow">How It Works</div>
+      <h2>Personal coaching, start to finish.</h2>
+      <p class="lead">No cookie-cutter plans. Each program starts with understanding your training history and where you want to go.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Apply with your training history</h3>
+          <p>Fill out the application with your background, recent race results, weekly mileage, injuries, schedule, and goals. The more detail, the better the first plan.</p>
+        </div>
+        <div class="step">
+          <h3>Tailored plan</h3>
+          <p>You receive a periodized plan with workouts, paces anchored to your current fitness (VDOT-based), and clear rules for when to push and when to hold back.</p>
+        </div>
+        <div class="step">
+          <h3>Ongoing adjustment</h3>
+          <p>We review your training regularly, adapt to how you respond, and keep the load sustainable so you stay healthy and keep improving.</p>
+        </div>
+      </div>
+
+      <div class="card pricing">
+        <div class="eyebrow">Personal Coaching</div>
+        <div class="price">$50+ <small>/ month</small></div>
+        <ul>
+          <li>Individualized training plan for your goals</li>
+          <li>Paces based on your recent race or time trial</li>
+          <li>Ongoing plan adjustments as you progress</li>
+          <li>Regular feedback on your training</li>
+          <li>Direct messaging between sessions</li>
+        </ul>
+        <a href="#contact" class="btn">Apply Now</a>
+        <p class="note">Coaching is online, so you can train from anywhere. Open to runners of all levels.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="container">
+      <div class="eyebrow">Training Notes</div>
+      <h2>Learn the thinking behind the training.</h2>
+      <p class="lead">Short, practical articles on how I think about training, recovery, and pacing. Click any card to read it.</p>
+
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="articles"></div>
+    </div>
+  </section>
+
+  <section id="philosophy" class="philosophy offer">
+    <div class="container">
+      <div class="eyebrow">Coaching Philosophy</div>
+      <h2>What I believe about training.</h2>
+      <p class="lead">These principles shape every plan I write.</p>
+
+      <blockquote>
+        Consistency beats intensity. The best plan is the one you can repeat for months.
+        <small>Progress comes from adaptation, and adaptation needs recovery.</small>
+      </blockquote>
+      <blockquote>
+        Pace is a tool, not a target you chase. Use recent performance to set training paces, then let the effort tell you what the day needs.
+        <small>Hard days should be hard, easy days should be easy.</small>
+      </blockquote>
+      <blockquote>
+        Load is the input, and the athlete is the output. I track how you respond, not just what you completed.
+        <small>Decisions come from data and from how you feel, together.</small>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Apply for Coaching</div>
+        <h2>Tell me about your running.</h2>
+        <p>Share your training history below and I will review it before we talk. I reply within two business days to set up a short call and confirm whether we are a good fit.</p>
+        <p>The more you share, the more specific your plan can be. Only the required fields are mandatory.</p>
+        <ul>
+          <li>Recent race results and recent weeks of training</li>
+          <li>Injury history and anything that affects training</li>
+          <li>Your schedule and the goal you are working toward</li>
+        </ul>
+        <p class="form-note">Your information is used only to write your plan and contact you about coaching. It is not shared with third parties.</p>
+      </div>
+
+      <form id="applyForm">
+        <fieldset>
+          <legend>Contact</legend>
+          <div class="form-row">
+            <label>Full name *
+              <input type="text" name="Full name" required placeholder="Your name">
+            </label>
+            <label>Email *
+              <input type="email" name="Email" required placeholder="you@example.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Phone (optional)
+              <input type="tel" name="Phone" placeholder="(555) 555-5555">
+            </label>
+            <label>City and state
+              <input type="text" name="Location" placeholder="e.g. Fairfield, CT">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Running history</legend>
+          <div class="form-row">
+            <label>Experience level *
+              <select name="Experience level" required>
+                <option value="">Select one</option>
+                <option>New to running (under 1 year)</option>
+                <option>Returning runner (1 to 3 years)</option>
+                <option>Experienced recreational runner (3+ years)</option>
+                <option>Competitive or collegiate runner</option>
+              </select>
+            </label>
+            <label>Years running consistently
+              <input type="text" name="Years running" placeholder="e.g. 4">
+            </label>
+          </div>
+          <div class="form-row three">
+            <label>Current weekly mileage *
+              <input type="text" name="Current weekly mileage" required placeholder="e.g. 25 miles">
+            </label>
+            <label>Days per week you run
+              <input type="text" name="Days per week" placeholder="e.g. 4">
+            </label>
+            <label>Longest run in last 3 months
+              <input type="text" name="Longest run last 3 months" placeholder="e.g. 10 miles">
+            </label>
+          </div>
+          <label>Recent race results (distance, time, date)
+            <textarea name="Recent race results" placeholder="e.g. 5K: 20:45, March 2026; Half marathon: 1:35:10, October 2025"></textarea>
+          </label>
+          <label>Training history
+            <textarea name="Training history" placeholder="Describe a typical week, any previous plans or coaches, what worked and what did not."></textarea>
+          </label>
+          <label>Other training (strength, cross-training, cycling)
+            <textarea name="Other training" placeholder="e.g. Strength 2x per week at the gym, cycling on rest days"></textarea>
+          </label>
+          <div class="form-row">
+            <label>Watch or app you use
+              <input type="text" name="Watch or app" placeholder="e.g. Garmin, Coros, Strava, Apple Watch">
+            </label>
+            <label>Link to your Strava or Garmin profile (optional)
+              <input type="url" name="Activity profile link" placeholder="https://">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Health and availability</legend>
+          <label>Injuries, health concerns, or anything that affects training
+            <textarea name="Injuries and health" placeholder="Current or past injuries, medical conditions, medications that affect exercise. Leave blank if none."></textarea>
+          </label>
+          <label>Goal race or goal, and date
+            <input type="text" name="Goal and date" placeholder="e.g. Sub-20 5K, April 12, 2027">
+          </label>
+          <label>What does success look like for you? *
+            <textarea name="Primary goal" required placeholder="Describe the outcome you want and why it matters to you."></textarea>
+          </label>
+          <div class="form-row">
+            <label>Days and times you can train
+              <input type="text" name="Availability" placeholder="e.g. Mon, Wed, Fri mornings; Sat long run">
+            </label>
+            <label>Preferred start date
+              <input type="date" name="Preferred start date">
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="check">
+          <input type="checkbox" name="Consent" required>
+          <span>I agree that my information can be used to write my training plan and to contact me about coaching. *</span>
+        </label>
+
+        <button type="submit" class="btn" id="submitBtn">Submit Application</button>
+        <div class="status" id="status" role="status"></div>
+        <p class="form-note">Submitting sends this application to the coach. Fields marked * are required.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>&copy; <span id="year"></span> Curreri Run Coaching. All rights reserved.</span>
+    <span>Training advice is general information. See a medical professional before starting a new program.</span>
+  </div>
+</footer>
+
+<dialog id="articleDialog">
+  <button class="close-btn" aria-label="Close" onclick="document.getElementById('articleDialog').close()">&times;</button>
+  <div class="meta" id="dlgMeta"></div>
+  <h2 id="dlgTitle"></h2>
+  <div id="dlgBody"></div>
+</dialog>
+
+<script>
+  // ---- CONFIG ----
+  // Email address that receives applications when no form endpoint is set.
+  const CONTACT_EMAIL = "patcurrbusniness@gmail.com";
+  // Optional: a form service endpoint (e.g. Formspree, https://formspree.io/f/xxxx).
+  // If set, applications are POSTED there and emailed to you directly.
+  // If empty, the form opens a pre-filled email in the visitor's email app instead.
+  const FORM_ENDPOINT = "https://formspree.io/f/xjyrblpz";
+
+  // ---- ARTICLES: add your posts here. Each post needs title, category, date, excerpt, and body (an array of paragraphs). ----
+  const ARTICLES = [
+    {
+      title: "Why the Aerobic Base Is So Important",
+      category: "Training Basics",
+      date: "Dec 2026",
+      excerpt: "A strong aerobic base is your foundation for every piece of training we do.",
+      body: [
+        "A strong aerobic base is your foundation for every piece of training we do. It creates the ceiling for the amount of training you can perform and absorb.",
+        "Some of the workouts you see online might be great, but if you do not have the base fitness, you will dig yourself into a recovery hole and not get the adaptation you were hoping for."
+      ]
+    },
+    {
+      title: "Sleep Is a Runner's Best Friend",
+      category: "Recovery",
+      date: "Dec 2026",
+      excerpt: "Running creates fatigue and muscle damage, and you only improve once you recover from it.",
+      body: [
+        "Training creates a lot of stress on the body, both physically and mentally. When you are running, in that moment you are not getting better. You are actually getting slightly worse, because running creates fatigue and muscle damage. It is not until you recover from that fatigue and damage that you can get better.",
+        "Most of that recovery happens while you are sleeping. The body releases growth hormone, which repairs what you damaged in training and builds the new structures that make you a better runner.",
+        "If you do not sleep enough, recovery is incomplete. Instead of getting better, you might only return to baseline, or you cannot repair the damage you created, and eventually you get injured. If you are not already, try to get 8 hours of sleep."
+      ]
+    }
+  ];
+  /* Sample format for reference, not used by the page:
+  const SAMPLE = [
+    {
+      title: "Why easy days should feel easy",
+      category: "Training Basics",
+      date: "Nov 2026",
+      excerpt: "Most runners go too hard on their easy days. Here is how to find the right effort and why it matters.",
+      body: [
+        "Easy runs are the foundation of most training plans. Their purpose is to build aerobic capacity and let your body absorb the harder work you have done.",
+        "A practical test: you should be able to speak in full sentences. If you can only manage a few words, you are running too hard for the purpose of the session.",
+        "Going too hard on easy days raises fatigue without adding much useful stimulus, which makes your hard sessions worse. Slowing down is often the fastest way to improve."
+      ]
+    },
+    {
+      title: "Using VDOT to set your training paces",
+      category: "Pacing",
+      date: "Nov 2026",
+      excerpt: "A recent race result can tell you a lot about your fitness. Here is how I use it to set easy, threshold, and interval paces.",
+      body: [
+        "VDOT is a fitness index developed by Jack Daniels, PhD. It estimates your current running ability from a race or time trial and maps that ability to a set of training paces.",
+        "Once you have a recent result, the table gives you easy, marathon, threshold, interval, and repetition paces. For example, a runner whose fitness translates to around 8:00 per mile for easy running would do most of their aerobic work near that pace.",
+        "Paces should be reviewed every few weeks. As your fitness changes, so should your targets."
+      ]
+    },
+    {
+      title: "Load management: build, then recover",
+      category: "Recovery",
+      date: "Oct 2026",
+      excerpt: "Progress happens when you adapt to training, not while you are doing it. Here is how I structure weekly load.",
+      body: [
+        "Adaptation requires a stimulus followed by recovery. If the stimulus keeps coming without recovery, performance stalls or declines and injury risk goes up.",
+        "A common rule of thumb is to increase weekly mileage gradually, often by around 10 percent a week, and to build in a lighter week every three or four weeks. This is a guideline, not a law, and it should be adjusted for each athlete.",
+        "I watch how you respond to load over time: sleep, soreness, motivation, and workout quality. Those signals often tell me more than the numbers alone."
+      ]
+    }
+  ];
+  */
+
+  let activeCategory = "All";
+
+  function renderFilters() {
+    const cats = ["All", ...new Set(ARTICLES.map(a => a.category))];
+    document.getElementById("filters").innerHTML = cats.map(c =>
+      `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderFilters();
+        renderArticles();
+      });
+    });
+  }
+
+  function renderArticles() {
+    const list = ARTICLES
+      .map((a, i) => ({ ...a, index: i }))
+      .filter(a => activeCategory === "All" || a.category === activeCategory);
+
+    if (list.length === 0) {
+      document.getElementById("articles").innerHTML = "<p class=\"lead\">New training notes are coming soon.</p>";
+      return;
+    }
+    document.getElementById("articles").innerHTML = list.map(a => `
+      <div class="card article-card" data-index="${a.index}">
+        <div class="meta">${a.category} &middot; ${a.date}</div>
+        <h3>${a.title}</h3>
+        <p>${a.excerpt}</p>
+        <span class="read-more">Read more &rarr;</span>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".article-card").forEach(card => {
+      card.addEventListener("click", () => openArticle(Number(card.dataset.index)));
+    });
+  }
+
+  function openArticle(i) {
+    const a = ARTICLES[i];
+    document.getElementById("dlgMeta").textContent = a.category + " · " + a.date;
+    document.getElementById("dlgTitle").textContent = a.title;
+    document.getElementById("dlgBody").innerHTML = a.body.map(p => `<p>${p}</p>`).join("");
+    document.getElementById("articleDialog").showModal();
+  }
+
+  document.getElementById("articleDialog").addEventListener("click", e => {
+    if (e.target.id === "articleDialog") e.target.close();
+  });
+
+  // ---- APPLICATION FORM ----
+  const form = document.getElementById("applyForm");
+  const statusEl = document.getElementById("status");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function showStatus(type, text) {
+    statusEl.className = "status " + type;
+    statusEl.textContent = text;
+  }
+
+  function buildPlainText(data) {
+    return Object.entries(data)
+      .filter(([k, v]) => k !== "Consent" && String(v).trim() !== "")
+      .map(([k, v]) => `${k}: ${String(v).trim()}`)
+      .join("\n");
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const name = data["Full name"] || "";
+    data["Consent"] = "Yes";
+    const subject = `Coaching application: ${name}`;
+    const text = buildPlainText(data);
+
+    if (FORM_ENDPOINT) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Accept": "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({ _subject: subject, ...data })
+        });
+        if (!res.ok) throw new Error("Request failed");
+        form.reset();
+        showStatus("ok", "Thanks, your application was received. I will reply within two business days.");
+      } catch (err) {
+        showStatus("err", "Sorry, something went wrong sending your application. Please try again or email " + CONTACT_EMAIL + " directly.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
+      }
+    } else {
+      // Fallback: open a pre-filled email to the coach.
+      const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      window.location.href = href;
+      showStatus("ok", "Your email app should open with the application ready to send. Press send there to submit it.");
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderFilters();
+  renderArticles();
+</script>
+</body>
+</html>
